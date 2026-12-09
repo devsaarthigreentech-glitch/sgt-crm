@@ -54,14 +54,17 @@ export interface GdCatalogueRow {
 }
 
 export const GD_CATALOGUE: GdCatalogueRow[] = [
-  { model: 'One', itemCode: 'GreenDrive-One', label: 'GreenDrive One', inr: 104000, usd: 1337 },
+  // GreenDrive One HIDDEN (owner, 2026-12-09): Neo and Pro only for now, to be
+  // shown later. Uncomment this row and put 'One' back in the packed list
+  // below. The ERPNext items GreenDrive-One / -One-Packed are left in place.
+  // { model: 'One', itemCode: 'GreenDrive-One', label: 'GreenDrive One', inr: 104000, usd: 1337 },
   { model: 'Neo', itemCode: 'GreenDrive-Neo', label: 'GreenDrive Neo', inr: 121000, usd: 1558 },
   { model: 'Pro', itemCode: 'GreenDrive-Pro', label: 'GreenDrive Pro', inr: 181000, usd: 2326 },
   // Owner, 2026-11-11: each model also comes with Packing & Forwarding
   // built into the price (+GD_PF_PCT, 7.5%), as an item of its own. This
   // replaced the optional P&F tick. Machine HSN, and it carries the
   // partner's commission like any machine price.
-  ...(['One', 'Neo', 'Pro'] as const).map(m => {
+  ...(['Neo', 'Pro'] as const).map(m => {  // 'One' hidden, see above
     const b = { One: [104000, 1337], Neo: [121000, 1558], Pro: [181000, 2326] }[m]
     return {
       model: `${m}-Packed` as GdModel,

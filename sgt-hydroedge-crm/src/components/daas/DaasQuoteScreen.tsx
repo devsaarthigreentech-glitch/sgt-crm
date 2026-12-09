@@ -46,7 +46,7 @@ interface Line {
 
 let nextId = 1
 const blank = (): Line => ({
-  id: nextId++, kva: '', model: 'One', qty: '1', discount: '', res: null, buyout: '', postAmc: '', continuation: '',
+  id: nextId++, kva: '', model: 'Neo', qty: '1', discount: '', res: null, buyout: '', postAmc: '', continuation: '',
 })
 
 const card: React.CSSProperties = {

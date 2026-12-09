@@ -34,7 +34,7 @@ import {
 interface Line { id: number; model: GdModel; qty: string; amcYears: number; discount: string }
 
 let nextId = 1
-const blank = (): Line => ({ id: nextId++, model: 'One', qty: '1', amcYears: 0, discount: '' })
+const blank = (): Line => ({ id: nextId++, model: 'Neo', qty: '1', amcYears: 0, discount: '' })
 
 const card: React.CSSProperties = {
   backgroundColor: '#fff', border: `1px solid ${LINE}`, borderRadius: 12,
