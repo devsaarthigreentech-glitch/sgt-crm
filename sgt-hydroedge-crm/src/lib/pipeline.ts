@@ -38,6 +38,16 @@ export const PIPELINE_STAGES = [
   'New', 'Allocated', 'Qualifying', 'Discovery', 'Proposal', 'Negotiation',
 ] as const
 
+/** One-line meaning of each stage, shown when hovering a pipeline column header. */
+export const STAGE_DESCRIPTIONS: Record<(typeof PIPELINE_STAGES)[number], string> = {
+  'New':         'Just came in. No salesperson assigned yet.',
+  'Allocated':   'Assigned to a salesperson. First contact is still to be made.',
+  'Qualifying':  'Checking if the lead is genuine: need, budget and decision maker.',
+  'Discovery':   'Understanding the site, DG sets and exact requirement.',
+  'Proposal':    'Quotation is being prepared or has been sent to the customer.',
+  'Negotiation': 'Settling price and terms. The next step is won or lost.',
+}
+
 export const TERMINAL_STAGES = ['Closed Won', 'Closed Lost'] as const
 
 /**

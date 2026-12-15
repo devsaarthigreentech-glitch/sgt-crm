@@ -302,7 +302,7 @@ export default function OutreachDesk() {
     setPromoting(true); setBanner(null);
     try {
       const { data } = await promoteContact(c.id);
-      setBanner({ kind: 'ok', text: `${c.name} promoted to lead ${data.displayId} — now in the triage queue.` });
+      setBanner({ kind: 'ok', text: `${c.name} promoted to lead ${data.displayId} — now in the To assign tab.` });
       setSelected(null);
       await load();
     } catch (e: any) {
@@ -317,7 +317,7 @@ export default function OutreachDesk() {
         <div style={{ display: 'flex', alignItems: 'baseline', gap: 12, flexWrap: 'wrap' }}>
           <h1 style={{ fontSize: narrow ? 21 : 24, fontWeight: 600, letterSpacing: '-0.03em', margin: 0 }}>{MODULE_LABEL}</h1>
           <span style={{ color: C.sub, fontSize: 12.5 }}>
-            Cold contacts before triage · mark one Green to promote into the pipeline
+            Cold contacts before they become leads · mark one Green to promote into the pipeline
           </span>
         </div>
 
@@ -767,11 +767,11 @@ function ContactDrawer({ c, onClose, onStatus, onSaveField, onPromote, promoting
           )}
           {isPromoted ? (
             <div style={{ fontSize: 12.5, color: C.sub }}>
-              Promoted as <strong style={{ color: C.teal }}>{c.promoted_display_id}</strong> — find it in the triage queue.
+              Promoted as <strong style={{ color: C.teal }}>{c.promoted_display_id}</strong> — find it in the To assign tab.
             </div>
           ) : (
             <button onClick={() => onPromote(c)} disabled={!canPromote || promoting}
-              title={canPromote ? 'Create a lead and send it to triage' : 'Mark this contact Green first'}
+              title={canPromote ? 'Create a lead, ready to assign' : 'Mark this contact Green first'}
               style={{
                 background: canPromote ? C.teal : C.tone, color: canPromote ? '#fff' : C.faint,
                 border: canPromote ? 'none' : `1px solid ${C.border}`, borderRadius: 8,

@@ -30,7 +30,7 @@ const NAV_ITEMS: NavItem[] = [
   // CRM functions — hidden from supply_chain (they only need the capacity view)
   { id: 'pipeline', label: 'Pipeline', short: 'Pipeline', icon: LayoutGrid, roles: ['director', 'sales'] },
   { id: 'customers', label: 'Customers', short: 'Customers', icon: Building2, roles: ['director', 'sales'] },
-  { id: 'triage', label: 'Triage queue', short: 'Triage', icon: Inbox, roles: ['director', 'sales'] },
+  { id: 'triage', label: 'To assign', short: 'To assign', icon: Inbox, roles: ['director', 'sales'] },
   { id: 'capture', label: 'Capture lead', short: 'Capture', icon: Plus, roles: ['director', 'sales'] },
   { id: 'outreach', label: 'Outreach', short: 'Outreach', icon: Send, roles: ['director', 'sales'] },
   { id: 'quotes', label: 'Quotations', short: 'Quotes', icon: FileText, roles: ['director', 'sales'] },

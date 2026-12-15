@@ -176,7 +176,7 @@ import type { Lead, LeadStage } from '../../types'
 import LeadCard from './LeadCard'
 import { useIsMobile } from '../../hooks/useIsMobile'
 import { api } from '../../lib/api'
-import { canTransition } from '../../lib/pipeline'
+import { canTransition, STAGE_DESCRIPTIONS } from '../../lib/pipeline'
 
 interface Props {
   leads: Lead[]
@@ -185,7 +185,7 @@ interface Props {
   onMoved?: () => void
 }
 
-const STAGES: { id: LeadStage; color: string }[] = [
+const STAGES: { id: keyof typeof STAGE_DESCRIPTIONS; color: string }[] = [
   { id: 'New',         color: '#6A675F' },
   { id: 'Allocated',   color: '#1E3A6B' },
   { id: 'Qualifying',  color: '#A86A18' },
@@ -197,6 +197,9 @@ const STAGES: { id: LeadStage; color: string }[] = [
 export default function KanbanBoard({ leads, onLeadClick, onMoved }: Props) {
   const isMobile = useIsMobile()
   const [activeStage, setActiveStage] = useState<LeadStage>('New')
+
+  // Column header being hovered — shows what that stage means
+  const [hoverStage, setHoverStage] = useState<string | null>(null)
 
   // Drag state
   const [dragging, setDragging] = useState<Lead | null>(null)
@@ -380,7 +383,23 @@ export default function KanbanBoard({ leads, onLeadClick, onMoved }: Props) {
               }}
             >
               {/* Column header — fixed */}
-              <div style={{ padding: '0 4px 8px', flexShrink: 0 }}>
+              <div
+                onMouseEnter={() => setHoverStage(stage.id)}
+                onMouseLeave={() => setHoverStage(null)}
+                style={{ padding: '0 4px 8px', flexShrink: 0, position: 'relative', cursor: 'help' }}
+              >
+                {hoverStage === stage.id && !dragging && (
+                  <div role="tooltip" style={{
+                    position: 'absolute', top: '100%', left: 0, right: 0, marginTop: 6,
+                    zIndex: 20, pointerEvents: 'none',
+                    padding: '8px 11px', borderRadius: 6,
+                    backgroundColor: '#161614', color: '#F4F0E5',
+                    fontSize: 12, lineHeight: 1.45,
+                    boxShadow: '0 4px 14px rgba(22,22,20,0.18)',
+                  }}>
+                    {STAGE_DESCRIPTIONS[stage.id]}
+                  </div>
+                )}
                 <div style={{ display: 'flex', alignItems: 'center', gap: 7, marginBottom: 3 }}>
                   <div style={{ width: 6, height: 6, borderRadius: '50%', backgroundColor: stage.color }} />
                   <span style={{ fontSize: 11.5, fontWeight: 700, color: '#161614', letterSpacing: '0.01em', textTransform: 'uppercase' }}>

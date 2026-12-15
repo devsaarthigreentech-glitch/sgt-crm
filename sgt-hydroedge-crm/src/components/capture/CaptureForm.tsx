@@ -85,7 +85,7 @@ export default function CaptureForm({ onCancel, onSubmit }: Props) {
             Lead captured
           </div>
           <div style={{ fontSize: 13, color: '#6A675F', marginTop: 8, lineHeight: 1.6 }}>
-            <strong style={{ color: '#161614' }}>{form.companyName}</strong> added to triage queue.
+            <strong style={{ color: '#161614' }}>{form.companyName}</strong> is now in the To assign tab.
             Sales Ops will classify and assign it shortly.
           </div>
           <div style={{ display: 'flex', gap: 10, marginTop: 24, justifyContent: 'center' }}>
@@ -133,7 +133,7 @@ export default function CaptureForm({ onCancel, onSubmit }: Props) {
             Quick capture
           </h1>
           <p style={{ fontSize: 12, color: '#6A675F', marginTop: 4 }}>
-            Capture now · classify later · goes to triage queue
+            Capture now · classify later · then assign
           </p>
         </div>
         <button
@@ -168,7 +168,7 @@ export default function CaptureForm({ onCancel, onSubmit }: Props) {
             <span style={{ fontSize: 16 }}>💡</span>
             <span>
               Just capture the basics. Lead type, vertical, value and owner
-              are set in the <strong style={{ color: '#363633' }}>triage queue</strong> — no need to know everything now.
+              are set in the <strong style={{ color: '#363633' }}>To assign</strong> tab — no need to know everything now.
             </span>
           </div>
 
@@ -236,7 +236,7 @@ export default function CaptureForm({ onCancel, onSubmit }: Props) {
                 onChange={e => set('vertical', e.target.value)}
                 style={inputStyle}
               >
-                <option value="">Not sure yet — set in triage</option>
+                <option value="">Not sure yet — set when assigning</option>
                 {VERTICALS.map(v => <option key={v} value={v}>{v}</option>)}
               </select>
             </Field>

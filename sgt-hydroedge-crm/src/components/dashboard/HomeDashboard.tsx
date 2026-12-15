@@ -224,7 +224,7 @@ function DirectorDashboard({ leads, activeLeads, isMobile, role, onLeadClick, na
       message: `SLA risk · ${l.daysInStage}d in ${l.stage}` })),
     ...(triageLeads.length > 0 ? [{
       type: 'triage' as const, lead: null,
-      message: `${triageLeads.length} lead${triageLeads.length > 1 ? 's' : ''} in triage queue — unclassified`,
+      message: `${triageLeads.length} lead${triageLeads.length > 1 ? 's' : ''} waiting to be assigned`,
     }] : []),
   ]
 
@@ -705,7 +705,7 @@ function SalesRepDashboard({ leads, activeLeads, isMobile, onLeadClick, navigate
             onClick={() => navigate('pipeline')}
           />
           <QuickAction
-            label="Triage queue"
+            label="To assign"
             icon={<Users size={15} strokeWidth={2} />}
             color="#1E3A6B"
             onClick={() => navigate('triage')}

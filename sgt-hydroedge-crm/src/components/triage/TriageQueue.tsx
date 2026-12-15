@@ -70,7 +70,7 @@ export default function TriageQueue({ leads, onLeadClick, onRefresh }: Props) {
               fontSize: isMobile ? 19 : 22, fontWeight: 600,
               letterSpacing: '-0.03em', margin: 0,
             }}>
-              Triage queue
+              To assign
             </h1>
             <p style={{ fontSize: 12.5, color: '#6A675F', marginTop: 4 }}>
               {triageLeads.length} leads need classification · resolve within 4 business hours
