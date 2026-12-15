@@ -246,7 +246,11 @@ export function CustomerPicker({ api, picked, setPicked, setBanner }: {
           <div style={{ marginBottom: 13 }}>
             <label style={labelStyle}>They are</label>
             <select value={newCust.entityType}
-              onChange={e => setNewCust(c => ({ ...c, entityType: e.target.value }))}
+              onChange={e => setNewCust(c => ({
+                ...c, entityType: e.target.value,
+                // An individual has no GSTIN; drop anything typed for a firm.
+                gstin: e.target.value === 'Individual' ? '' : c.gstin,
+              }))}
               style={{ ...inputStyle(), appearance: 'auto' }}>
               <option value="Company">A company or firm</option>
               <option value="Individual">An individual</option>
@@ -259,9 +263,11 @@ export function CustomerPicker({ api, picked, setPicked, setBanner }: {
           <F label={newCust.entityType === 'Individual' ? 'Full name' : 'Name'}
              value={newCust.name} onChange={v => setNewCust(c => ({ ...c, name: v }))} />
           {custErrors.name && <div style={{ fontSize: 11.5, color: DANGER, marginTop: -8, marginBottom: 10 }}>{custErrors.name}</div>}
-          <F label="GSTIN" value={newCust.gstin} placeholder="27AAECC3132G1Z1"
-             onChange={v => setNewCust(c => ({ ...c, gstin: v.toUpperCase() }))} />
-          {custErrors.gstin && <div style={{ fontSize: 11.5, color: DANGER, marginTop: -8, marginBottom: 10 }}>{custErrors.gstin}</div>}
+          {newCust.entityType !== 'Individual' && <>
+            <F label="GSTIN" value={newCust.gstin} placeholder="27AAECC3132G1Z1"
+               onChange={v => setNewCust(c => ({ ...c, gstin: v.toUpperCase() }))} />
+            {custErrors.gstin && <div style={{ fontSize: 11.5, color: DANGER, marginTop: -8, marginBottom: 10 }}>{custErrors.gstin}</div>}
+          </>}
 
           <F label="Address" value={newCust.line1} placeholder="Plot / building, street, area"
              onChange={v => setNewCust(c => ({ ...c, line1: v }))} />
@@ -281,7 +287,9 @@ export function CustomerPicker({ api, picked, setPicked, setBanner }: {
           <div style={{ fontSize: 11, color: FAINT, marginBottom: 10 }}>
             The address is saved to ERPNext as the customer's billing address
             and printed on the quotation — leave it blank and the address
-            block comes out empty. Without a GSTIN, set the GST below by hand.
+            block comes out empty. {newCust.entityType === 'Individual'
+              ? 'An individual has no GSTIN, but GST is still charged: their state decides CGST+SGST or IGST.'
+              : 'Without a GSTIN, set the GST below by hand.'}
           </div>
           {custBlocked && (
             <div role="alert" style={{

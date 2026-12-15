@@ -20,14 +20,13 @@ export type GdModel = 'One' | 'Neo' | 'Pro' | 'One-Packed' | 'Neo-Packed' | 'Pro
 export type GdCurrency = 'INR' | 'USD'
 
 export const GD_MODELS: { code: GdModel; label: string; inr: number; usd: number; base?: GdModel; exportOnly?: boolean; staffOnly?: boolean; fixedDiscountPct?: number }[] = [
-  // GreenDrive One HIDDEN (owner, 2026-12-09): Neo and Pro only for now, to be
-  // shown later. Uncomment both One rows (and in server domain/greenDrive.ts).
-  // { code: 'One', label: 'GreenDrive One', inr: 104000, usd: 1337 },
+  // GreenDrive One: SGT staff only (owner, 2026-12-15). The server enforces it.
+  { code: 'One', label: 'GreenDrive One', inr: 104000, usd: 1337, staffOnly: true },
   { code: 'Neo', label: 'GreenDrive Neo', inr: 121000, usd: 1558 },
   { code: 'Pro', label: 'GreenDrive Pro', inr: 181000, usd: 2326 },
   // Owner, 2026-11-11: each model also with Packing & Forwarding (7.5%)
   // built into the price. Their AMC is the ex-factory model's.
-  // { code: 'One-Packed', label: 'GreenDrive One incl. Packing & Forwarding', inr: 111800, usd: 1437.28, base: 'One' },
+  { code: 'One-Packed', label: 'GreenDrive One incl. Packing & Forwarding', inr: 111800, usd: 1437.28, base: 'One', staffOnly: true },
   { code: 'Neo-Packed', label: 'GreenDrive Neo incl. Packing & Forwarding', inr: 130075, usd: 1674.85, base: 'Neo' },
   { code: 'Pro-Packed', label: 'GreenDrive Pro incl. Packing & Forwarding', inr: 194575, usd: 2500.45, base: 'Pro' },
   // Owner, 2026-11-23: sample unit, USD quotes only — no India price.

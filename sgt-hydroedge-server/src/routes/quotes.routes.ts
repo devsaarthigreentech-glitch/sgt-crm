@@ -1161,8 +1161,11 @@ const PIN_SHAPE = /^\d{6}$/
 export async function createCustomerChecked(b: Record<string, any>) {
   const name = String(b.name ?? '').trim()
   const gstin = String(b.gstin ?? '').trim().toUpperCase()
-  const state = String(b.state ?? '').trim()
   const address = readAddress(b)
+  // The form sends the state inside the address; older callers send it at
+  // the top level. Reading only the top level made "or pick a state" a
+  // dead end: a customer without a GSTIN could never be added.
+  const state = String(b.state ?? '').trim() || address.state || ''
   // A person buying in their own name. ERPNext's Customer carries this
   // distinction natively, and defaulting everyone to Company was putting
   // proprietors into the master data as firms that do not exist.
@@ -1172,7 +1175,12 @@ export async function createCustomerChecked(b: Record<string, any>) {
 
   const fields: Record<string, string> = {}
   if (!name) fields.name = 'Customer name is required'
-  if (!gstin && !state) {
+  if (entityType === 'Individual') {
+    // A person buying in their own name has no GSTIN, but GST is still
+    // charged on the sale: their state decides CGST+SGST or IGST
+    // (owner asked 2026-12-15 why individuals were asked for a GSTIN).
+    if (!state) fields.state = 'Enter their state — GST still applies, and the state decides CGST+SGST or IGST'
+  } else if (!gstin && !state) {
     fields.gstin = 'Enter a GSTIN, or pick a state — one is needed to work out GST'
     fields.state = 'Enter a state, or a GSTIN — one is needed to work out GST'
   }
