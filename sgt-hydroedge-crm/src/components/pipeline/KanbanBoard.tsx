@@ -350,6 +350,7 @@ export default function KanbanBoard({ leads, onLeadClick, onMoved }: Props) {
             ? canTransition(dragging.stage, stage.id)
             : false
           const isOver = overStage === stage.id && isLegalTarget
+          const showInfo = hoverStage === stage.id && !dragging
 
           return (
             <div
@@ -388,18 +389,31 @@ export default function KanbanBoard({ leads, onLeadClick, onMoved }: Props) {
                 onMouseLeave={() => setHoverStage(null)}
                 style={{ padding: '0 4px 8px', flexShrink: 0, position: 'relative', cursor: 'help' }}
               >
-                {hoverStage === stage.id && !dragging && (
-                  <div role="tooltip" style={{
-                    position: 'absolute', top: '100%', left: 0, right: 0, marginTop: 6,
-                    zIndex: 20, pointerEvents: 'none',
-                    padding: '8px 11px', borderRadius: 6,
-                    backgroundColor: '#161614', color: '#F4F0E5',
-                    fontSize: 12, lineHeight: 1.45,
-                    boxShadow: '0 4px 14px rgba(22,22,20,0.18)',
-                  }}>
-                    {STAGE_DESCRIPTIONS[stage.id]}
-                  </div>
-                )}
+                {/* Stage description — always mounted so it can fade in and out */}
+                <div role="tooltip" style={{
+                  position: 'absolute', top: '100%', left: 0, right: 0, marginTop: 10,
+                  zIndex: 20, pointerEvents: 'none',
+                  padding: '10px 12px', borderRadius: 8,
+                  backgroundColor: '#FFFDF8', color: '#363633',
+                  border: `1px solid ${stage.color}40`,
+                  fontSize: 12, lineHeight: 1.5,
+                  boxShadow: '0 1px 2px rgba(22,22,20,0.05), 0 8px 24px rgba(22,22,20,0.12)',
+                  opacity: showInfo ? 1 : 0,
+                  visibility: showInfo ? 'visible' : 'hidden',
+                  transform: showInfo ? 'translateY(0)' : 'translateY(-4px)',
+                  transition: 'opacity 140ms ease, transform 140ms ease, visibility 140ms',
+                  // Short pause before opening, so sweeping across headers doesn't flicker
+                  transitionDelay: showInfo ? '120ms' : '0ms',
+                }}>
+                  {/* Pointer, lined up under the stage dot */}
+                  <div style={{
+                    position: 'absolute', top: -5, left: 10, width: 8, height: 8,
+                    backgroundColor: '#FFFDF8', transform: 'rotate(45deg)',
+                    borderTop: `1px solid ${stage.color}40`,
+                    borderLeft: `1px solid ${stage.color}40`,
+                  }} />
+                  {STAGE_DESCRIPTIONS[stage.id]}
+                </div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 7, marginBottom: 3 }}>
                   <div style={{ width: 6, height: 6, borderRadius: '50%', backgroundColor: stage.color }} />
                   <span style={{ fontSize: 11.5, fontWeight: 700, color: '#161614', letterSpacing: '0.01em', textTransform: 'uppercase' }}>
